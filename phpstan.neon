@@ -1,8 +1,13 @@
 # $schema: https://phpstan.olvlvl.com/schema.json
 parameters:
   level: max
+  phpVersion: 80400
   paths:
     - lib
+    - tests
   excludePaths:
+    - tests/sandbox/*
+    - tests/var/*
     - lib/Module/Operation/*
     - lib/Module/ModuleOperationDispatcher.php
+    - tests/modules/*/lib/Operation/*

@@ -38,7 +38,7 @@ final readonly class Container implements ModuleProvider
             assert($service instanceof $class);
         }
 
-        // @phpstan-ignore-next-line
+        // @phpstan-ignore return.type (the service of a module id is the module, an instance of `$class` if given)
         return $service;
     }
 

@@ -1,7 +1,7 @@
 # Module
 
 [![Release](https://img.shields.io/packagist/v/icanboogie/module.svg)](https://packagist.org/packages/icanboogie/module)
-[![Code Coverage](https://coveralls.io/repos/github/ICanBoogie/Module/badge.svg?branch=6.0)](https://coveralls.io/r/ICanBoogie/Module?branch=6.0)
+[![Code Coverage](https://coveralls.io/repos/github/ICanBoogie/Module/badge.svg?branch=7.0)](https://coveralls.io/r/ICanBoogie/Module?branch=7.0)
 [![Downloads](https://img.shields.io/packagist/dt/icanboogie/module.svg)](https://packagist.org/packages/icanboogie/module)
 
 This package provides support for modules to the framework [ICanBoogie](https://icanboogie.org).
@@ -231,9 +231,9 @@ holds the identifier of the module that defines the route.
 
 The project is continuously tested by [GitHub actions](https://github.com/ICanBoogie/Module/actions).
 
-[![Tests](https://github.com/ICanBoogie/Module/actions/workflows/test.yml/badge.svg?branch=6.0)](https://github.com/ICanBoogie/Module/actions/workflows/test.yml)
-[![Static Analysis](https://github.com/ICanBoogie/Module/actions/workflows/static-analysis.yml/badge.svg?branch=6.0)](https://github.com/ICanBoogie/Module/actions/workflows/static-analysis.yml)
-[![Code Style](https://github.com/ICanBoogie/Module/actions/workflows/code-style.yml/badge.svg?branch=6.0)](https://github.com/ICanBoogie/Module/actions/workflows/code-style.yml)
+[![Tests](https://github.com/ICanBoogie/Module/actions/workflows/test.yml/badge.svg?branch=7.0)](https://github.com/ICanBoogie/Module/actions/workflows/test.yml)
+[![Static Analysis](https://github.com/ICanBoogie/Module/actions/workflows/static-analysis.yml/badge.svg?branch=7.0)](https://github.com/ICanBoogie/Module/actions/workflows/static-analysis.yml)
+[![Code Style](https://github.com/ICanBoogie/Module/actions/workflows/code-style.yml/badge.svg?branch=7.0)](https://github.com/ICanBoogie/Module/actions/workflows/code-style.yml)
 
 
 

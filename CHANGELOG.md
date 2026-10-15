@@ -1,6 +1,36 @@
 # CHANGELOG
 
-## v5.x to v6.0
+## v7.0.0
+
+### New Requirements
+
+- PHP 8.4+
+- `icanboogie/icanboogie` ^7.0 and `icanboogie/event` ^7.0
+
+### New features
+
+None
+
+### Deprecated Features
+
+None
+
+### Backward Incompatible Changes
+
+None
+
+### Other Changes
+
+- The license is now BSD-3-Clause, as for the other ICanBoogie packages. It was MIT.
+- Replaced PHP Code Sniffer with PHP-CS-Fixer.
+- Tooling updated: PHPUnit 13.4, PHPStan 2.3, CI tests the lowest and the latest dependencies.
+- PHPStan runs at level `max` on `lib` and `tests`. The `@phpstan-ignore` comments name the error they ignore and why.
+- `Module::model()` and `Module::$model` document their generic `ICanBoogie\ActiveRecord\Model<*>` type.
+- The tests use test stubs instead of mocks without expectations, which PHPUnit 13 reports.
+
+
+
+## v6.0.0
 
 ### New Requirements
 

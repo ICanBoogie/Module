@@ -59,11 +59,10 @@ class Module
     /**
      * The path of the module as defined by its descriptor.
      */
-    public string $path
-        {
-            /** @phpstan-ignore-next-line */
-            get => $this->descriptor->path;
-        }
+    public string $path {
+        // @phpstan-ignore return.type (the path is null when the descriptor doesn't define one)
+        get => $this->descriptor->path;
+    }
 
     public function __construct(
         public readonly Descriptor $descriptor,
@@ -93,6 +92,8 @@ class Module
 
     /**
      * The primary model of the module.
+     *
+     * @var ActiveRecord\Model<*>
      */
     public ActiveRecord\Model $model {
         get => $this->model();
@@ -215,9 +216,11 @@ class Module
      *
      * If the model has not been created yet, it is created on the fly.
      *
+     * @return Model<*>
+     *
      * @throws RuntimeException when the class of the model doesn't exist.
      */
-    public function model(string $model_id = 'primary'): Model // @phpstan-ignore-line
+    public function model(string $model_id = 'primary'): Model
     {
         if ($model_id === 'primary') {
             $model_id = current($this->descriptor->models);
@@ -225,7 +228,8 @@ class Module
 
         assert(is_string($model_id));
 
-        return StaticModelProvider::model_for_record($model_id); // @phpstan-ignore-line
+        // @phpstan-ignore argument.type, argument.templateType (the models of a descriptor are record classes)
+        return StaticModelProvider::model_for_record($model_id);
     }
 
     /**

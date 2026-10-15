@@ -6,6 +6,7 @@ use ICanBoogie\ErrorCollection;
 use ICanBoogie\Module;
 use ICanBoogie\Module\ModuleInstaller\InstallableFilter;
 use ICanBoogie\Module\ModuleProvider;
+use LogicException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
@@ -41,11 +42,7 @@ final class InstallableFilterTest extends TestCase
 
     private function mockModule(bool $is_installed, bool $has_errors): Module
     {
-        $module = $this
-            ->getMockBuilder(Module::class)
-            ->disableOriginalConstructor()
-            ->onlyMethods([ 'is_installed' ])
-            ->getMock();
+        $module = $this->createStub(Module::class);
         $module
             ->method('is_installed')
             ->willReturnCallback(function (ErrorCollection $errors) use ($is_installed, $has_errors): bool {
@@ -61,11 +58,12 @@ final class InstallableFilterTest extends TestCase
 
     private function mockModuleProvider(string $module_id, Module $module): ModuleProvider
     {
-        $provider = $this->createMock(ModuleProvider::class);
+        $provider = $this->createStub(ModuleProvider::class);
         $provider
             ->method('module_for_id')
-            ->with($module_id)
-            ->willReturn($module);
+            ->willReturnCallback(
+                fn(string $id) => $id === $module_id ? $module : throw new LogicException("Unexpected module '$id'")
+            );
 
         return $provider;
     }

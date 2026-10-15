@@ -61,7 +61,7 @@ final class ModuleExtension extends ExtensionAbstract
 
         foreach ($modules_directories as $pathname) {
             if (is_dir("$pathname/config")) {
-                /** @phpstan-ignore-next-line */
+                // @phpstan-ignore offsetAccess.nonOffsetAccessible (the shape of the autoconfig array isn't described)
                 $autoconfig[Autoconfig::ARG_CONFIG_PATHS][] = [
 
                     $this->find_shortest_path_code("$pathname/config"),
@@ -71,7 +71,7 @@ final class ModuleExtension extends ExtensionAbstract
             }
 
             if (is_dir("$pathname/locale")) {
-                /** @phpstan-ignore-next-line */
+                // @phpstan-ignore offsetAccess.nonOffsetAccessible (the shape of the autoconfig array isn't described)
                 $autoconfig[Autoconfig::ARG_LOCALE_PATHS][] = $this
                     ->find_shortest_path_code("$pathname/locale");
             }
@@ -82,9 +82,9 @@ final class ModuleExtension extends ExtensionAbstract
     {
         return $this->render_array_entry(
             ModuleAutoconfig::MODULES,
-            $this->modules_directories, // @phpstan-ignore-line
-            function ($directory) {
-                return $this->find_shortest_path_code($directory); // @phpstan-ignore-line
+            $this->modules_directories, // @phpstan-ignore argument.type (the parent expects string keys, this is a list)
+            function (string $directory) {
+                return $this->find_shortest_path_code($directory);
             }
         );
     }
@@ -124,7 +124,7 @@ final class ModuleExtension extends ExtensionAbstract
     private function collect_modules_directories_from_root_package(): array
     {
         $package = $this->generator->root_package;
-        /** @phpstan-ignore-next-line */
+        // @phpstan-ignore offsetAccess.nonOffsetAccessible (the extra of a package is unstructured)
         $path = $package->getExtra()['icanboogie'][self::OPTION_MODULES_PATH] ?? null;
 
         if (!$path) {

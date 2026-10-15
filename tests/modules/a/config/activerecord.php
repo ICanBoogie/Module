@@ -1,7 +1,7 @@
 <?php
 
 use ICanBoogie\ActiveRecord\SchemaBuilder;
-use ICanBoogie\Binding\ActiveRecord\ConfigBuilder;
+use ICanBoogie\ActiveRecord\ConfigBuilder;
 use modules\a\lib\ArA;
 
 return fn(ConfigBuilder $config) => $config

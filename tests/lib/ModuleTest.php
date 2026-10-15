@@ -21,7 +21,7 @@ final class ModuleTest extends TestCase
 
     protected function setUp(): void
     {
-        $provider = $this->createMock(ModuleProvider::class);
+        $provider = $this->createStub(ModuleProvider::class);
 
         $this->node_module = new Module(
             $this->node_descriptor = new Descriptor(
@@ -57,7 +57,7 @@ final class ModuleTest extends TestCase
 
     public function test_get_flat_id(): void
     {
-        $provider = $this->createMock(ModuleProvider::class);
+        $provider = $this->createStub(ModuleProvider::class);
 
         $m = new Module(
             new Descriptor('name.space.to.id', Module::class),

@@ -2,7 +2,7 @@
 
 use ICanBoogie\ActiveRecord\Config;
 use ICanBoogie\ActiveRecord\SchemaBuilder;
-use ICanBoogie\Binding\ActiveRecord\ConfigBuilder;
+use ICanBoogie\ActiveRecord\ConfigBuilder;
 use Test\ICanBoogie\Acme\Article;
 use Test\ICanBoogie\Acme\Node;
 
