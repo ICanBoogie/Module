@@ -62,7 +62,7 @@ final class ModuleExtension extends ExtensionAbstract
         foreach ($modules_directories as $pathname) {
             if (is_dir("$pathname/config")) {
                 // @phpstan-ignore offsetAccess.nonOffsetAccessible (the shape of the autoconfig array isn't described)
-                $autoconfig[Autoconfig::ARG_CONFIG_PATHS][] = [
+                $autoconfig[Autoconfig::ARG_CONFIG_PATH_WEIGHTS][] = [
 
                     $this->find_shortest_path_code("$pathname/config"),
                     Autoconfig::CONFIG_WEIGHT_MODULE
