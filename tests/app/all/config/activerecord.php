@@ -11,7 +11,7 @@ return fn(ConfigBuilder $config) => $config
     ->add_record(
         record_class: Node::class,
         schema_builder: fn(SchemaBuilder $builder) => $builder
-            ->add_serial('nid', primary: true)
+            ->add_serial('nid')
             ->add_character('title', size: 80)
     )
     ->add_record(

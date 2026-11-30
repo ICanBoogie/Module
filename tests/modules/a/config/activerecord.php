@@ -8,5 +8,5 @@ return fn(ConfigBuilder $config) => $config
     ->add_record(
         record_class: ArA::class,
         schema_builder: fn(SchemaBuilder $builder) => $builder
-            ->add_serial('id', primary: true)
+            ->add_serial('id')
     );
