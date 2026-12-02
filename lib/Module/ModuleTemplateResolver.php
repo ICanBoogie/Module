@@ -69,11 +69,10 @@ final class ModuleTemplateResolver implements TemplateResolver
         while ($module_id) {
             $descriptor = $descriptors[$module_id];
 
-            if (!$descriptor->path) {
-                continue;
+            // A module without a path has no templates, its parents might.
+            if ($descriptor->path) {
+                $paths[] = $descriptor->path . 'templates' . DIRECTORY_SEPARATOR;
             }
-
-            $paths[] = $descriptor->path . 'templates' . DIRECTORY_SEPARATOR;
 
             $module_id = $descriptor->parent;
         }

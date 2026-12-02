@@ -32,18 +32,12 @@
   },
   "minimum-stability": "dev",
   "prefer-stable": true,
-  "replace": {
-    "icanboogie/operation": "^5.0"
-  },
   "require": {
     "php": ">=8.4",
-    "icanboogie/errors": "^6.0",
-    "icanboogie/event": "^7.0",
     "icanboogie/icanboogie": "^7.0"
   },
   "require-dev": {
     "composer/composer": "^2.0",
-    "icanboogie/bind-activerecord": "^7.0",
     "icanboogie/bind-event": "^7.0",
     "icanboogie/bind-routing": "^7.0",
     "icanboogie/bind-view": "^7.0",
@@ -51,25 +45,16 @@
     "phpstan/phpstan": "^2.3",
     "phpunit/phpunit": "^13.4"
   },
-  "suggest": {
-    "icanboogie/facets": "In order to provide records fetchers to controllers."
-  },
   "autoload": {
     "psr-4": {
       "ICanBoogie\\": "lib",
       "ICanBoogie\\Module\\": "lib/Module"
-    },
-    "classmap": [
-      "lib/Module.php"
-    ]
+    }
   },
   "autoload-dev": {
     "psr-4": {
       "Test\\ICanBoogie\\": "tests/lib"
-    },
-    "classmap": [
-      "tests/modules"
-    ]
+    }
   },
   "extra": {
     "icanboogie": {

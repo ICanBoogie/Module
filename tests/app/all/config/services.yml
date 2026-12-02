@@ -5,14 +5,8 @@ services:
   test.config:
     alias: ICanBoogie\Binding\Module\Config
 
-  test.module_installer:
-    alias: ICanBoogie\Module\ModuleInstaller
-
-  test.module_provider:
-    alias: ICanBoogie\Module\ModuleProvider
-
-  test.modules:
-    alias: ICanBoogie\Module\ModuleCollection
+  test.module_template_resolver:
+    alias: ICanBoogie\Module\ModuleTemplateResolver
 
   test.template_resolver:
     alias: ICanBoogie\Render\TemplateResolver

@@ -6,9 +6,9 @@
 
 This package provides support for modules to the framework [ICanBoogie](https://icanboogie.org).
 
-A module is like a tiny application inside your application. It provides its own configurations,
-routes, operations, views, templates… it contains everything it needs to execute a desired
-functionality.
+A module is like a tiny application inside your application. It provides its own configuration,
+routes, services, templates, locale messages… it contains everything it needs to provide a
+functionality, and can be distributed as a Composer package to be reused by multiple applications.
 
 
 
@@ -23,34 +23,36 @@ composer require icanboogie/module
 
 ## Defining a module
 
-It takes at least two files to define a module: a configuration fragment and a module class. The configuration fragment is a `module.php` file located in the `config` directory. The class is usually located in the file `lib/Module.php`. The module directory is usually named with the identifier of the module.
-
-The following directory structure demonstrates how a very basic `nodes` module could be defined:
-
-    nodes
-    ├─ config
-    │  └─ module.php
-    └─ lib
-       └─ Module.php
-
-The following directory structure demonstrates a more advanced module:
+A module is a directory with a configuration fragment, `config/module.php`, that describes it. The
+other files are the usual configuration fragments of an ICanBoogie application, they are merged
+with the ones of the application, which come last and win. The module directory is usually named
+with the identifier of the module.
 
     nodes
     ├─ config
-    │  └─ module.php
-    |  └─ <configuration files>
+    │  ├─ module.php      the module
+    │  ├─ services.yml    services, and the parameters with their defaults
+    │  ├─ routes.php      the controllers of the module
+    │  └─ <other configuration fragments>
     ├─ lib
-    |  ├─ Operation
-    |  |  └─ <operation classes>
-    |  └─ Module.php
+    │  └─ <classes>
     ├─ locale
-    |  └─ <message catalogs>
-    ├─ public
-    |  └─ <public assets>
-    ├─ tests
-    |  └─ <tests>
+    │  └─ <message catalogs>
     └─ templates
        └─ <view templates>
+
+Modules are found in the directory defined by the `modules-path` option of the root `composer.json`,
+and in the packages of type `icanboogie-module`:
+
+```json
+{
+  "extra": {
+    "icanboogie": {
+      "modules-path": "modules"
+    }
+  }
+}
+```
 
 
 
@@ -58,137 +60,110 @@ The following directory structure demonstrates a more advanced module:
 
 ### The configuration fragment
 
-The configuration fragment describes the module and its models. At the very least the identifier and the class of the module must be defined. The modules configuration takes care of verifying module relationships integrity, computing module weights, and sorting modules according to their weight.
+The configuration fragment describes the module. At the very least the identifier of the module
+must be defined. Define its `path` too, otherwise the module can't provide templates. The modules
+configuration takes care of verifying module relationships integrity, computing module weights,
+and sorting modules according to their weight.
 
-The following code could be a configuration fragment for a "nodes" module.
+The following code could be a configuration fragment for a "nodes" module. The module extends
+the "contents" module, it uses its templates when it doesn't define them, and it requires the
+"users" module.
 
 ```php
 <?php
-
-namespace Acme\Nodes;
 
 use ICanBoogie\Binding\Module\ConfigBuilder;
 
 return fn(ConfigBuilder $config) => $config
     ->add_module(
         id: 'nodes',
-        class: Module::class
+        parent: 'contents',
+        require: [ 'users' ],
+        path: dirname(__DIR__),
     );
 ```
 
-
-
-
-
-### Operations
-
-Module operations are defined in the "lib/Operation" directory. For example a `save`
-operation would be a class named `SaveOperation` declared within the namespace `<module namespace>\Operation`,
-located in a "SaveOperation.php" file.
-
-Operations are considered inherited. If the `save` operation is requested on a _News_ module,
-the framework tries to locate the best matching operation class, according to the modules it
-extends:
-
-- `..\News\Operation\SaveOperation`
-- `..\Contents\Operation\SaveOperation`
-- `..\Nodes\Operation\SaveOperation`
+The `modules:list` console command lists the modules of the application.
 
 
 
 
 
-## Working with modules
+### Packaging a module
 
-There's two ways to work with modules: a provider is good enough when all your need is load a module, a collection is better if you need to work on multiple modules such as installation.
+A module can be distributed as a Composer package, to be reused by multiple applications. Give
+the package the type `icanboogie-module`, and require this package:
 
-
-
-### Accessing a module
-
-You can get a module using a module provider:
-
-```php
-<?php
-
-/* @var \ICanBoogie\Module\ModuleProvider $provider */
-
-$nodes = $provider->module_for_id('nodes');
-```
-
-You can check a module is defined with the `has_module` method:
-
-```php
-<?php
-
-/* @var \ICanBoogie\Module\ModuleProvider $provider */
-
-$provider->has_module('nodes');
-```
-
-You can also iterate over the provider, and get modules:
-
-```php
-<?php
-
-/* @var \ICanBoogie\Module\ModuleProvider $provider */
-
-foreach ($provider as $module_id => $get) {
-    $module = $get();
-
-    // …
-}
-```
-
-
-
-## Installing and uninstalling modules
-
-Modules are installed using the `install()` method, and uninstalled using the `uninstall()` method. The `is_installed()` method returns the installation state of the module and also collects the reasons why the module is not installed.
-
-```php
-<?php
-
-use ICanBoogie\ErrorCollection;
-use ICanBoogie\Module;
-
-/* @var Module $nodes */
-
-$errors = new ErrorCollection();
-
-if (!$nodes->is_installed($errors)) {
-    #
-    # $errors might contain messages about why the module is not installed
-    #
-
-    $errors->clear();
-
-    if (!$nodes->install($errors)) {
-        #
-        # $errors might contain the reasons why the module failed to install
-        #
+```json
+{
+  "name": "acme/module-sso",
+  "type": "icanboogie-module",
+  "require": {
+    "icanboogie/module": "^7.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "Acme\\Sso\\": "lib"
     }
-}
-
-$nodes->uninstall();
-```
-
-Modules can be installed all at once using a [ModuleCollection][] instance. The [ModuleCollectionInstallFailed][] exception is thrown with all the errors and exceptions collected
-in a [ErrorCollection][] instance if the installation fails.
-
-```php
-<?php
-
-use ICanBoogie\Module\ModuleCollection;use ICanBoogie\Module\ModuleInstaller\ModuleInstallFailed;
-
-/* @var ModuleCollection $modules */
-
-try {
-    $modules->install();
-} catch (ModuleInstallFailed $e) {
-    echo get_class($e->errors); // ICanBoogie\ErrorCollection
+  }
 }
 ```
+
+When the application dumps its autoload, the `config` and `locale` directories of the package are
+registered with Autoconfig, as the ones of the application modules are.
+
+- **`services.yml`**: Declare the services of the package, and the settings it reads from the
+  environment, with a default so that the application doesn't have to define them. The application
+  can override both in its own `services.yml`:
+
+  ```yaml
+  parameters:
+    env(SSO_CLIENT_ID): ''
+
+  services:
+    Acme\Sso\Controller:
+      autowire: true
+      tags: [ routing.controller ]
+      arguments:
+        $client_id: '%env(SSO_CLIENT_ID)%'
+  ```
+
+- **`routes.php`**: The application discovers routes with the attributes collected by
+  [olvlvl/composer-attribute-collector][], which only inspects the packages that the _root_
+  `composer.json` lists. A package shouldn't expect applications to list it, so it adds its
+  controllers itself, and tags their services with `routing.controller`, as shown above:
+
+  ```php
+  <?php
+
+  use Acme\Sso\Controller;
+  use ICanBoogie\Routing\ConfigBuilder;
+
+  return fn(ConfigBuilder $config) => $config
+      ->add_controller(Controller::class);
+  ```
+
+- **Templates**: The template of a view is named after its controller, which is of no use to a
+  package. Name it after the module, the template is then resolved from the `templates` directory
+  of the module, and the application can still override it with its own
+  `templates/<module id>/…`. The layout is the one of the application:
+
+  ```php
+  <?php
+
+  use ICanBoogie\View\ViewConfigurator;
+
+  /* @var \ICanBoogie\View\ViewProvider $view_provider */
+
+  $view = $view_provider->view(
+      $this,
+      configure: fn(ViewConfigurator $view) => $view->template('sso/sign-in')
+  );
+  ```
+
+- **What the application provides**: A package that needs something from the application, such as
+  finding the account of a person, defines an interface for it. The application implements the
+  interface and aliases it in its own `services.yml`.
 
 
 
@@ -202,22 +177,12 @@ The package supports the _autoconfig_ feature of [ICanBoogie][].
 
 
 
-## Template resolver decorator
+## Template resolver
 
-A [ModuleTemplateResolver][] instance is used to decorate the template resolver instance defined
-when the `ICanBoogie\Render\BasicTemplateResolver::alter` event of class
-[TemplateResolver\AlterEvent][] is fired, adding support for module defined templates. When the
-_path part_ of the template name matches an activated module identifier, the template pathname is
-resolved using the module and its parents.
-
-
-
-
-
-## Event hooks
-
-- `routing.collect_routes:before`: Alter routes defined by modules by adding a `module` key that
-holds the identifier of the module that defines the route.
+A [ModuleTemplateResolver][] instance is added to the chain of template resolvers, after the basic
+resolver, so that the application can override the templates of a module. When the _path part_ of
+the template name matches the identifier of a module, the template pathname is resolved using the
+module and its parents.
 
 
 
@@ -250,19 +215,6 @@ See [CONTRIBUTING](CONTRIBUTING.md) for details.
 
 
 
-[ICanBoogie]:                    https://icanboogie.org/
-[ErrorCollection]:               https://icanboogie.org/api/errors/master/class-ICanBoogie.Errors.html
-[Events]:                        https://icanboogie.org/api/event/master/class-ICanBoogie.Events.html
-[Controller]:                    https://icanboogie.org/api/routing/master/class-ICanBoogie.Routing.Controller.html
-[Fetcher]:                       https://icanboogie.org/api/facets/master/class-ICanBoogie.Facets.Fetcher.html
-[Module]:                        https://icanboogie.org/api/module/master/class-ICanBoogie.Module.html
-[ModelCollection]:               https://icanboogie.org/api/module/master/class-ICanBoogie.Module.ModelCollection.html
-[ModuleCollection]:              https://icanboogie.org/api/module/master/class-ICanBoogie.Module.ModuleCollection.html
-[ModuleNotDefined]:              https://icanboogie.org/api/module/master/class-ICanBoogie.Module.ModuleNotDefined.html
-[ModuleCollectionInstallFailed]: https://icanboogie.org/api/module/master/class-ICanBoogie.Module.ModuleCollectionInstallFailed.html
-[ModuleConstructorMissing]:      https://icanboogie.org/api/module/master/class-ICanBoogie.Module.ModuleConstructorMissing.html
-[ModuleTemplateResolver]:        https://icanboogie.org/api/module/master/class-ICanBoogie.Module.ModuleTemplateResolver.html
-[TemplateResolver\AlterEvent]:   https://icanboogie.org/api/module/master/class-ICanBoogie.Render.TemplateResolver.AlterEvent.html
-[icanboogie/facets]:             https://github.com/ICanBoogie/Facets
-[icanboogie/i18n]:               https://github.com/ICanBoogie/I18n
-[ActiveRecord package]:          https://github.com/ICanBoogie/ActiveRecord
+[ICanBoogie]:                          https://icanboogie.org/
+[ModuleTemplateResolver]:              https://icanboogie.org/api/module/master/class-ICanBoogie.Module.ModuleTemplateResolver.html
+[olvlvl/composer-attribute-collector]: https://github.com/olvlvl/composer-attribute-collector

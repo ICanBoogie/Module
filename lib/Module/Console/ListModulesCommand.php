@@ -35,13 +35,12 @@ final class ListModulesCommand extends Command
                 $descriptor->id,
                 $descriptor->parent,
                 implode(' ', $descriptor->required),
-                implode(' ', $descriptor->models),
                 self::cwd_relative($descriptor->path ?? ''),
             ];
         }
 
         $table = new Table($output);
-        $table->setHeaders([ 'Id', 'Parent', 'Required', 'Models', 'Path' ]);
+        $table->setHeaders([ 'Id', 'Parent', 'Required', 'Path' ]);
         $table->setRows($rows);
         $table->setStyle($this->style);
         $table->render();

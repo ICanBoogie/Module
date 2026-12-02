@@ -8,6 +8,3 @@ parameters:
   excludePaths:
     - tests/sandbox/*
     - tests/var/*
-    - lib/Module/Operation/*
-    - lib/Module/ModuleOperationDispatcher.php
-    - tests/modules/*/lib/Operation/*

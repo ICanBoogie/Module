@@ -3,7 +3,6 @@
 namespace ICanBoogie\Binding\Module;
 
 use ICanBoogie\Config\Builder;
-use ICanBoogie\Module;
 use ICanBoogie\Module\Descriptor;
 use LogicException;
 
@@ -44,25 +43,19 @@ final class ConfigBuilder implements Builder
     /**
      * @param string $id
      *     The identifier of the module.
-     * @param class-string<Module> $class
-     *     The class of the module.
      * @param ?string $parent
-     *     The parent module.
+     *     The parent module, whose templates are used when the module doesn't define them.
      * @param string[] $require
      *     The modules required by this module.
-     * @param string[] $models
-     *     The models associated to this module.
      * @param ?string $path
-     *     Path to the root of the module. Might be useful.
+     *     Path to the root of the module. Required for the module to provide templates.
      *
      * @return $this
      */
     public function add_module(
         string $id,
-        string $class,
         ?string $parent = null,
         array $require = [],
-        array $models = [],
         ?string $path = null,
     ): self {
         if (isset($this->descriptors[$id])) {
@@ -76,10 +69,8 @@ final class ConfigBuilder implements Builder
 
         $this->descriptors[$id] = new Descriptor(
             id: $id,
-            class: $class,
             parent: $parent,
             required: $require,
-            models: $models,
             path: $path,
         );
 

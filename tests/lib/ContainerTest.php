@@ -3,9 +3,6 @@
 namespace Test\ICanBoogie;
 
 use ICanBoogie\Binding\Module\Config;
-use ICanBoogie\Module\ModuleCollection;
-use ICanBoogie\Module\ModuleInstaller;
-use ICanBoogie\Module\ModuleProvider;
 use ICanBoogie\Render\TemplateResolver;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -31,19 +28,8 @@ final class ContainerTest extends TestCase
         return [
 
             [ 'test.config', Config::class ],
-            [ 'test.module_installer', ModuleInstaller::class ],
-            [ 'test.module_provider', ModuleProvider::class ],
-            [ 'test.modules', ModuleCollection::class ],
             [ 'test.template_resolver', TemplateResolver::class ],
 
         ];
-    }
-
-    public function test_module_provider(): void
-    {
-        $provider = app()->service_for_id('test.module_provider', ModuleProvider::class);
-        $module = $provider->module_for_id('sample');
-
-        $this->assertInstanceOf(Module\ModulesTest\Sample\Module::class, $module);
     }
 }

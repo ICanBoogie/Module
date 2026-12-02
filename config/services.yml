@@ -7,17 +7,6 @@ services:
     arguments:
     - ICanBoogie\Binding\Module\Config
 
-  ICanBoogie\Module\ModuleInstaller:
-    class: ICanBoogie\Module\ModuleInstaller\BasicModuleInstaller
-    lazy: true
-
-  ICanBoogie\Module\ModuleProvider:
-    class: ICanBoogie\Module\ModuleProvider\Container
-    arguments:
-      $locator: !tagged_locator { tag: module, index_by: id }
-
-  ICanBoogie\Module\ModuleCollection: ~
-
   # Render
 
   # The resolver needs to be *after* the basic resolver in the chain,

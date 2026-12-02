@@ -5,11 +5,13 @@
 ### New Requirements
 
 - PHP 8.4+
-- `icanboogie/icanboogie` ^7.0 and `icanboogie/event` ^7.0
+- `icanboogie/icanboogie` ^7.0
 
 ### New features
 
-None
+- A module is now only a descriptor: an identifier, a path, a parent and required modules. It provides configuration,
+  routes, services, templates and locale messages, and needs no class.
+- The README explains how to package a module as a Composer package.
 
 ### Deprecated Features
 
@@ -17,10 +19,21 @@ None
 
 ### Backward Incompatible Changes
 
-None
+- Removed `ICanBoogie\Module`, and with it `getBlock()`, the permission constants and the module models.
+  Define models with the ActiveRecord configuration instead.
+- Removed `ModuleProvider`, `ModuleCollection`, `ModuleNotDefined`, `ModuleInstaller` and its implementations.
+  Modules are no longer services, only the `Config` holds their descriptors.
+- Removed the module operations, `ModuleOperationDispatcher`, `SaveOperation` and `DeleteOperation`. Operations are
+  replaced by the message bus. The package no longer replaces `icanboogie/operation`.
+- Removed the `class` and `models` of `Descriptor`, and the matching arguments of `ConfigBuilder::add_module()`, whose
+  `parent`, `require` and `path` arguments are now second to fourth.
+- Removed the dependencies on `icanboogie/errors` and `icanboogie/event`, and the suggestion of `icanboogie/facets`.
 
 ### Other Changes
 
+- `ModuleTemplateResolver` no longer loops forever when a module has no `path`: it skips the module and moves on to
+  its parent.
+- The README no longer documents the `routing.collect_routes:before` event, which doesn't exist.
 - The license is now BSD-3-Clause, as for the other ICanBoogie packages. It was MIT.
 - Replaced PHP Code Sniffer with PHP-CS-Fixer.
 - Tooling updated: PHPUnit 13.4, PHPStan 2.3, CI tests the lowest and the latest dependencies.
